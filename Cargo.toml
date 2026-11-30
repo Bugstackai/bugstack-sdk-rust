@@ -1,0 +1,31 @@
+[package]
+name = "bugstack"
+version = "1.0.0"
+edition = "2021"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Reports your Rust application's errors and panics to Bugstack, which finds the cause and opens a pull request with the fix."
+homepage = "https://bugstack.ai"
+repository = "https://github.com/Bugstackai/bugstack-sdk-rust"
+readme = "README.md"
+keywords = ["errors", "panic", "error-monitoring", "axum", "bugstack"]
+categories = ["development-tools::debugging"]
+
+[features]
+default = []
+# A tower layer for axum: each request's route template and method, and errors
+# reported inside a request sent only if it ends in a 5xx.
+axum = ["dep:axum", "dep:tokio", "dep:tower-layer", "dep:tower-service"]
+
+[dependencies]
+ureq = "2.12"
+axum = { version = "0.8", optional = true, default-features = false, features = ["matched-path"] }
+tokio = { version = "1", optional = true, default-features = false, features = ["rt"] }
+tower-layer = { version = "0.3", optional = true }
+tower-service = { version = "0.3", optional = true }
+
+[dev-dependencies]
+axum = { version = "0.8" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["catch-panic"] }
